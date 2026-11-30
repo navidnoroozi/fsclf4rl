@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustworthy-rl"
+version = "0.1.0"
+description = "Numerical reproduction of stability-by-construction approximate dynamic programming via finite-step CLFs"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE.md", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Navid Noroozi"}]
+dependencies = ["numpy==2.3.5", "scipy==1.17.0", "gymnasium==1.2.2", "matplotlib==3.10.8", "Pillow==13.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trustworthy_rl*"]
+
+[tool.setuptools.package-data]
+"trustworthy_rl.deterministic" = ["certificates/barn_world_5.json", "certificates/barn_world_34.json", "certificates/barn_world_53.json"]
